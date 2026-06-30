@@ -20,7 +20,7 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
         dtype_id: "",
         category_id: "",
         department_id: "",
-        description:"",
+        description: "",
 
         from_date: null,
         to_date: null,
@@ -85,7 +85,7 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
                 category_id: "",
                 dtype_id: "",
                 department_id: "",
-                description:"",
+                description: "",
 
                 from_date: null,
                 to_date: null,
@@ -99,6 +99,7 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
                 updated_from_date: null,
                 updated_to_date: null,
             });
+            console.log("this is data : ", form.document_id);
             createRef.current?.clear();
             updateRef.current?.clear();
             expireRef.current?.clear();
@@ -171,57 +172,6 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
                     onChange={(option) => handleChange("category_id", option?.value || "")}
                     isSearchable
                     isClearable
-
-                    styles={{
-                        control: (base, state) => ({
-                            ...base,
-                            height: "44px",
-                            minHeight: "44px",
-                            backgroundColor: "transparent",
-                            borderColor: state.isFocused
-                                ? "#3b82f6"
-                                : document.documentElement.classList.contains("dark")
-                                    ? "#374151"
-                                    : "#d1d5db",
-                            boxShadow: state.isFocused
-                                ? "0 0 0 3px rgba(59,130,246,0.2)"
-                                : "none",
-                        }),
-
-                        menu: (base) => ({
-                            ...base,
-                            backgroundColor: document.documentElement.classList.contains("dark")
-                                ? "#111827"
-                                : "#ffffff",
-                            border: "1px solid #374151",
-                        }),
-
-                        option: (base, state) => ({
-                            ...base,
-                            backgroundColor: state.isFocused
-                                ? document.documentElement.classList.contains("dark")
-                                    ? "#1f2937"
-                                    : "#f3f4f6"
-                                : "transparent",
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-
-                        singleValue: (base) => ({
-                            ...base,
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-
-                        input: (base) => ({
-                            ...base,
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-                    }}
                 />
             </div>
             <div>
@@ -235,57 +185,6 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
                     onChange={(option) => handleChange("department_id", option?.value || "")}
                     isSearchable
                     isClearable
-
-                    styles={{
-                        control: (base, state) => ({
-                            ...base,
-                            height: "44px",
-                            minHeight: "44px",
-                            backgroundColor: "transparent",
-                            borderColor: state.isFocused
-                                ? "#3b82f6"
-                                : document.documentElement.classList.contains("dark")
-                                    ? "#374151"
-                                    : "#d1d5db",
-                            boxShadow: state.isFocused
-                                ? "0 0 0 3px rgba(59,130,246,0.2)"
-                                : "none",
-                        }),
-
-                        menu: (base) => ({
-                            ...base,
-                            backgroundColor: document.documentElement.classList.contains("dark")
-                                ? "#111827"
-                                : "#ffffff",
-                            border: "1px solid #374151",
-                        }),
-
-                        option: (base, state) => ({
-                            ...base,
-                            backgroundColor: state.isFocused
-                                ? document.documentElement.classList.contains("dark")
-                                    ? "#1f2937"
-                                    : "#f3f4f6"
-                                : "transparent",
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-
-                        singleValue: (base) => ({
-                            ...base,
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-
-                        input: (base) => ({
-                            ...base,
-                            color: document.documentElement.classList.contains("dark")
-                                ? "#fff"
-                                : "#111",
-                        }),
-                    }}
                 />
             </div>
             <div className="relative">
@@ -487,9 +386,9 @@ const Searchdocument = forwardRef(({ onSearch }: any, ref) => {
                 <TextArea rows={6}
                     placeholder="Enter your description"
                     value={form.description}
-                    onChange={(value) => setForm(prev=>({
+                    onChange={(value) => setForm(prev => ({
                         ...prev,
-                        description:value
+                        description: value
                     }))}
                 ></TextArea>
             </div>

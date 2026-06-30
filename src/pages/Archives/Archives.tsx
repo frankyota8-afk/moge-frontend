@@ -31,7 +31,7 @@ export default function Archives() {
 
   const handleSearch = async (data: DocumentSearch) => {
     try {
-      const Documents = await documentApi.search(data);
+      const Documents = await documentApi.searchArchiveDocument(data);
       setDocuments(Documents);
       setIsSearching(true);
     } catch (error: any) {

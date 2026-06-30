@@ -19,7 +19,7 @@ import {
 import { useSidebar } from "../context/SidebarContext";
 import SidebarWidget from "./SidebarWidget";
 import { ArchiveIcon, Award, BookAIcon, Building, 
-  Building2, DoorOpen, FoldersIcon, Layers, NotebookIcon, 
+  Building2, DoorOpen, FoldersIcon, Landmark, Layers, NotebookIcon, 
   RecycleIcon, Shield, UserCog, UsersIcon } 
 from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -48,6 +48,15 @@ const navItems: NavItem[] = [
       { name: "Add Users", path: "/users/add/" },
       { name: "Edit Users", path: "/users/edit/" },
       { name: "Chat bot", path: "/users/chatbot/" },
+    ]
+  },
+  {
+    icon: <Landmark />,
+    name: "locations",
+    subItems: [
+      { name: "View Locations", path: "/locations/" },
+      { name: "Upload Locations", path: "/locations/add/" },
+      { name: "Edit Locations", path: "/locations/edit/" },
     ]
   },
   {

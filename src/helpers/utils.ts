@@ -7,6 +7,7 @@ import { Category } from "../interfaces/category";
 import { Department } from "../interfaces/department";
 import { AddDocument } from "../interfaces/document";
 import { Dtype } from "../interfaces/dtype";
+import { AddLocation, LocationOptions } from "../interfaces/location";
 import { Rank } from "../interfaces/ranks";
 import { Role } from "../interfaces/role";
 import { Room } from "../interfaces/room";
@@ -18,6 +19,10 @@ export const helper = {
     async fetchBuildings():Promise<Building[]>{
         const res = await api.get("building/all/");
         return res.data.buildings;
+    },
+    async fetchLocationOptions():Promise<LocationOptions>{
+        const res = await api.get("location/options/");
+        return res.data;
     },
     async fetchRooms():Promise<Room[]>{
         const res = await api.get("room/all/");
@@ -125,7 +130,28 @@ export const helper = {
         }
 
         return form;
-    }
+    },
+    setAddLocationFormData(data: AddLocation): FormData {
+        console.log("this add form data : ", data);
+        const formData = new FormData();
+
+        formData.append("location_name", data.location_name);
+
+        if (data.photo) {
+            formData.append("photo", data.photo);
+        }
+        if(data.date){
+            formData.append("date", helper.formatDate(data.date));
+        }
+        formData.append("city", data.city);
+        formData.append("description", data.description);
+        formData.append("latitude", data.latitude);
+        formData.append("longitude", data.longitude);
+        formData.append("location_type", data.location_type);
+        formData.append("department_id", data.department_id);
+
+        return formData;
+    },
 }
 
 export const pluralize = (count: number, singular: string, plural: string) =>

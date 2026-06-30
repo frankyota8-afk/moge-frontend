@@ -60,6 +60,9 @@ import EditDocuments from "./pages/Documents/EditDocument";
 import Recycles from "./pages/Recycles/Recycles";
 import Chatbot from "./pages/Users/Chatbot";
 import DeepSearchDocuments from "./pages/Documents/DeepSearch";
+import Locations from "./pages/Locations/Location";
+import AddLocations from "./pages/Locations/AddLocations";
+import EditLocations from "./pages/Locations/EditLocation";
 
 export default function App() {
   return (
@@ -137,6 +140,11 @@ export default function App() {
             <Route path="/documents/edit/" element={<EditDocuments/>} />
             <Route path="/documents/edit/:id" element={<EditDocuments/>} />
             <Route path="/documents/deepsearch/" element={<DeepSearchDocuments/>} />
+
+            <Route path="/locations/" element={<Locations/>} />
+            <Route path="/locations/add/" element={<AddLocations/>} />
+            <Route path="/locations/edit/" element={<EditLocations/>} />
+            <Route path="/locations/edit/:id" element={<EditLocations/>} />
 
             <Route path="/documents/archives/" element={<Archives/>} />
             <Route path="/documents/recycles/" element={<Recycles/>} />

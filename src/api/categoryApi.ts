@@ -10,7 +10,7 @@ export const categoryApi = {
     async create(data : AddCategory):Promise<any>{
         const res = await api.post("category/create/",{
             category_name:data.category_name,
-            parent_id:data.parent_id,
+            parent_id: data.parent_id === "" ? null : data.parent_id,
         });
         return res.data;
     },

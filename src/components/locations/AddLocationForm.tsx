@@ -232,7 +232,7 @@ export default function AddLocationForm() {
                     </button>
                 </div>
                 <div>
-                    <Label>Location Type : </Label>
+                    <Label>Location Photo Type : </Label>
                     <CreatableSelect
                         isClearable
                         options={locationTypeOptions}
